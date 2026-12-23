@@ -1,0 +1,33 @@
+@inherits LayoutComponentBase
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+    <div class="container header-inner">
+        <a href="/" class="brand" aria-label="WaldoGifted home">
+            <span class="brand-mark" aria-hidden="true">🔍</span>
+            <span class="brand-name">Waldo<span class="brand-accent">Gifted</span></span>
+        </a>
+        <p class="header-tagline">Lost in the gift crowd? Waldo will find it.</p>
+    </div>
+</header>
+
+<main id="main" class="container">
+    @Body
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-inner">
+        <p>WaldoGifted is a CloudBrew 2026 observability demo. Gift advice is AI generated and not to be taken (too) seriously.</p>
+        <p class="attribution">
+            Waldo images from the <a href="https://waldo.fandom.com/wiki/Waldo" target="_blank" rel="noopener">Where's Waldo Wiki</a> (Fandom).
+            Where's Waldo? / Where's Wally? © Martin Handford / Candlewick Press. Used for a non-commercial demo.
+        </p>
+    </div>
+</footer>
+
+<div id="blazor-error-ui" role="alert">
+    Waldo wandered off. An unexpected error occurred.
+    <a href="" class="reload">Reload</a>
+    <button type="button" class="dismiss" aria-label="Dismiss">×</button>
+</div>

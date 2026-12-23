@@ -1,0 +1,12 @@
+D:\Projects\CloudBrew\2026\Demo\WaldoGifted.ServiceDefaults\bin\Release\net10.0\WaldoGifted.ServiceDefaults.deps.json
+D:\Projects\CloudBrew\2026\Demo\WaldoGifted.ServiceDefaults\bin\Release\net10.0\WaldoGifted.ServiceDefaults.dll
+D:\Projects\CloudBrew\2026\Demo\WaldoGifted.ServiceDefaults\bin\Release\net10.0\WaldoGifted.ServiceDefaults.pdb
+D:\Projects\CloudBrew\2026\Demo\WaldoGifted.ServiceDefaults\obj\Release\net10.0\WaldoGifted.ServiceDefaults.csproj.AssemblyReference.cache
+D:\Projects\CloudBrew\2026\Demo\WaldoGifted.ServiceDefaults\obj\Release\net10.0\WaldoGifted.ServiceDefaults.GeneratedMSBuildEditorConfig.editorconfig
+D:\Projects\CloudBrew\2026\Demo\WaldoGifted.ServiceDefaults\obj\Release\net10.0\WaldoGifted.ServiceDefaults.AssemblyInfoInputs.cache
+D:\Projects\CloudBrew\2026\Demo\WaldoGifted.ServiceDefaults\obj\Release\net10.0\WaldoGifted.ServiceDefaults.AssemblyInfo.cs
+D:\Projects\CloudBrew\2026\Demo\WaldoGifted.ServiceDefaults\obj\Release\net10.0\WaldoGifted.ServiceDefaults.csproj.CoreCompileInputs.cache
+D:\Projects\CloudBrew\2026\Demo\WaldoGifted.ServiceDefaults\obj\Release\net10.0\WaldoGifted.ServiceDefaults.dll
+D:\Projects\CloudBrew\2026\Demo\WaldoGifted.ServiceDefaults\obj\Release\net10.0\refint\WaldoGifted.ServiceDefaults.dll
+D:\Projects\CloudBrew\2026\Demo\WaldoGifted.ServiceDefaults\obj\Release\net10.0\WaldoGifted.ServiceDefaults.pdb
+D:\Projects\CloudBrew\2026\Demo\WaldoGifted.ServiceDefaults\obj\Release\net10.0\ref\WaldoGifted.ServiceDefaults.dll

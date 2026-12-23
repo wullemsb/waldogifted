@@ -1,0 +1,7 @@
+{
+  "projectId": "adcbb473-1ac6-4a47-a8ac-649c2fa0942a",
+  "hostedAgentDeployOptions": {
+    "deploymentMethod": "container"
+  },
+  "containerRegistry": "cloudbrew2026acrw5v7lrrhxwmn4.azurecr.io"
+}

@@ -1,0 +1,234 @@
+@page "/"
+@rendermode InteractiveServer
+@implements IDisposable
+@inject WaldoApiClient Api
+
+<PageTitle>WaldoGifted · Spot the right gift before dinner</PageTitle>
+
+<section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+        <p class="eyebrow">Gift rescue service</p>
+        <h1 id="hero-title">Spot the right gift before dinner.</h1>
+        <p class="lead">
+            Tell Waldo what you did wrong. His team of agents judges the damage, searches the crowd
+            and comes back with the one gift that gets you out of trouble, from perfume to a romantic trip to Paris.
+        </p>
+    </div>
+    <img class="hero-waldo" src="images/waldo/waldo-character.webp" alt="Waldo in his red and white striped shirt, waving" width="186" height="346" />
+</section>
+
+<section class="card finder" aria-labelledby="finder-title">
+    <h2 id="finder-title">What did you do?</h2>
+
+    <EditForm Model="form" OnValidSubmit="FindGiftAsync" FormName="gift-finder">
+        <DataAnnotationsValidator />
+
+        <label for="mistake" class="field-label">Confess your mistake</label>
+        <InputTextArea id="mistake" class="input textarea" @bind-Value="form.Mistake" rows="4" maxlength="1000"
+                       placeholder="I completely forgot our 10th wedding anniversary..." disabled="@isSearching" />
+        <ValidationMessage For="() => form.Mistake" class="validation" />
+
+        <div class="examples" role="group" aria-label="Example mistakes">
+            <span class="examples-label">Need inspiration?</span>
+            @foreach (var example in Examples)
+            {
+                <button type="button" class="chip" @onclick="() => form.Mistake = example.Text" disabled="@isSearching">@example.Label</button>
+            }
+        </div>
+
+        <div class="field-row">
+            <div class="field">
+                <label for="recipient" class="field-label">Who is upset? <span class="optional">(optional)</span></label>
+                <InputText id="recipient" class="input" @bind-Value="form.Recipient" maxlength="100" placeholder="Sarah" disabled="@isSearching" />
+                <ValidationMessage For="() => form.Recipient" class="validation" />
+            </div>
+            <div class="field">
+                <label for="relationship" class="field-label">Your relationship <span class="optional">(optional)</span></label>
+                <InputText id="relationship" class="input" @bind-Value="form.Relationship" maxlength="100" placeholder="wife, best friend, boss..." disabled="@isSearching" />
+                <ValidationMessage For="() => form.Relationship" class="validation" />
+            </div>
+        </div>
+
+        <button type="submit" class="btn-primary" disabled="@isSearching">
+            <span aria-hidden="true">🔍</span> @(isSearching ? "Waldo is searching..." : "Find my gift, Waldo!")
+        </button>
+    </EditForm>
+</section>
+
+<div aria-live="polite" aria-busy="@isSearching.ToString().ToLowerInvariant()">
+    @if (isSearching)
+    {
+        <section class="card searching" aria-label="Waldo is searching">
+            <img src="images/waldo/waldo-1997.webp" alt="" class="searching-waldo" width="120" height="160" />
+            <div>
+                <h2>Waldo is searching the crowd...</h2>
+                <p class="searching-step">@SearchSteps[stepIndex]</p>
+                <div class="progress" aria-hidden="true"><span></span></div>
+            </div>
+        </section>
+    }
+    else if (result?.Success is { } success)
+    {
+        var gift = success.Recommendation;
+        <section class="card result" aria-labelledby="gift-title">
+            <p class="eyebrow">Waldo found it!</p>
+            <h2 id="gift-title" class="gift-title">@gift.Title</h2>
+            <p class="gift-description">@gift.Description</p>
+
+            <div class="facts">
+                <div class="fact">
+                    <h3>Trouble level</h3>
+                    <p class="severity-score">@gift.Severity.Score<span>/10</span></p>
+                    <div class="meter" role="meter" aria-valuemin="1" aria-valuemax="10" aria-valuenow="@gift.Severity.Score" aria-label="Trouble level">
+                        <span style="width:@(gift.Severity.Score * 10)%"></span>
+                    </div>
+                    <p class="fact-label">@gift.Severity.Label</p>
+                    <p class="fact-note">@gift.Severity.Rationale</p>
+                </div>
+                <div class="fact">
+                    <h3>Damage to your wallet</h3>
+                    <p class="cost">@FormatCost(gift.EstimatedCost)</p>
+                    <p class="fact-note">Estimated by Waldo's BudgetAgent.</p>
+                </div>
+            </div>
+
+            <blockquote class="quote">
+                <p>“@gift.Quote”</p>
+                <footer>Write this on the card</footer>
+            </blockquote>
+
+            <p class="funny"><strong>Why this works:</strong> @gift.FunnyExplanation</p>
+
+            <p class="trace">
+                Runtime <code>@success.Runtime</code> · Route <code>@success.Route</code>
+                @if (success.TraceId is not null)
+                {
+                    <text> · Trace ID <code>@success.TraceId</code></text>
+                }
+            </p>
+        </section>
+    }
+    else if (result?.Error is { } error)
+    {
+        <section class="card error" role="alert" aria-labelledby="error-title">
+            <img src="images/waldo/waldo-1990.webp" alt="" class="error-waldo" width="100" height="133" />
+            <div>
+                <h2 id="error-title">@ErrorTitle(error.Code)</h2>
+                <p>@error.Message</p>
+                @if (error.TraceId is not null)
+                {
+                    <p class="trace">Trace ID <code>@error.TraceId</code> (give this to the support team)</p>
+                }
+                <button type="button" class="btn-secondary" @onclick="FindGiftAsync">Try again</button>
+            </div>
+        </section>
+    }
+</div>
+
+@code {
+    private sealed record Example(string Label, string Text);
+
+    private static readonly Example[] Examples =
+    [
+        new("Forgot the milk", "I forgot to buy milk on my way home. Again."),
+        new("Missed a birthday", "I missed my best friend's birthday party because I was gaming."),
+        new("Forgot Valentine's Day", "I forgot Valentine's Day and only noticed when she gave me a present."),
+        new("Forgot our anniversary", "I completely forgot our 10th wedding anniversary and booked a golf weekend instead."),
+    ];
+
+    private static readonly string[] SearchSteps =
+    [
+        "EvaluatorAgent is measuring how much trouble you're in...",
+        "SuggestionAgent is scanning the crowd for the perfect gift...",
+        "BudgetAgent is checking how deep your pockets need to be...",
+        "QuoteAgent is writing your apology card...",
+        "WaldoCoordinator is putting it all together...",
+    ];
+
+    private readonly GiftForm form = new();
+    private WaldoResult? result;
+    private bool isSearching;
+    private int stepIndex;
+    private CancellationTokenSource? cts;
+
+    private async Task FindGiftAsync()
+    {
+        if (string.IsNullOrWhiteSpace(form.Mistake) || isSearching)
+        {
+            return;
+        }
+
+        cts?.Cancel();
+        cts = new CancellationTokenSource();
+        isSearching = true;
+        stepIndex = 0;
+        result = null;
+        _ = RotateStepsAsync(cts.Token);
+
+        try
+        {
+            result = await Api.FindGiftAsync(
+                new GiftRequest(form.Mistake.Trim(), Blank(form.Recipient), Blank(form.Relationship)), cts.Token);
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+        finally
+        {
+            isSearching = false;
+        }
+    }
+
+    private async Task RotateStepsAsync(CancellationToken ct)
+    {
+        using var timer = new PeriodicTimer(TimeSpan.FromSeconds(4));
+        try
+        {
+            while (isSearching && await timer.WaitForNextTickAsync(ct))
+            {
+                stepIndex = Math.Min(stepIndex + 1, SearchSteps.Length - 1);
+                await InvokeAsync(StateHasChanged);
+            }
+        }
+        catch (OperationCanceledException)
+        {
+        }
+    }
+
+    private static string? Blank(string? value) => string.IsNullOrWhiteSpace(value) ? null : value.Trim();
+
+    private static string FormatCost(CostEstimate cost)
+    {
+        string symbol = cost.Currency.Equals("EUR", StringComparison.OrdinalIgnoreCase) ? "€" : cost.Currency + " ";
+        return cost.Min == cost.Max ? $"{symbol}{cost.Min:N0}" : $"{symbol}{cost.Min:N0} – {symbol}{cost.Max:N0}";
+    }
+
+    private static string ErrorTitle(string code) => code switch
+    {
+        "throttled" => "Too many people are looking for Waldo",
+        "agent_failed" => "One of Waldo's helpers got lost",
+        "timeout" => "Waldo is still searching",
+        "invalid_request" => "Waldo needs a bit more to go on",
+        _ => "Waldo couldn't find a gift this time",
+    };
+
+    public void Dispose()
+    {
+        cts?.Cancel();
+        cts?.Dispose();
+    }
+
+    private sealed class GiftForm
+    {
+        [System.ComponentModel.DataAnnotations.Required(ErrorMessage = "Tell Waldo what happened first.")]
+        [System.ComponentModel.DataAnnotations.StringLength(1000)]
+        public string Mistake { get; set; } = "";
+
+        [System.ComponentModel.DataAnnotations.StringLength(100)]
+        public string? Recipient { get; set; }
+
+        [System.ComponentModel.DataAnnotations.StringLength(100)]
+        public string? Relationship { get; set; }
+    }
+}

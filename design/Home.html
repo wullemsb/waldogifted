@@ -1,0 +1,671 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WaldoGifted — Gift Recommendations &amp; Urgency Tiers</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B45309',
+        'light-primary': '#780037',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9D174D',
+        'light-on-primary-container': '#FFAFC2',
+        'light-secondary': '#9B4500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD8A42',
+        'light-on-secondary-container': '#682C00',
+        'light-tertiary': '#004519',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005F25',
+        'light-on-tertiary-container': '#85D78F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#25181B',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#EBD4D8',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0F2',
+        'light-surface-container': '#FFE8EC',
+        'light-surface-container-high': '#FAE3E6',
+        'light-surface-container-highest': '#F4DDE0',
+        'light-on-surface': '#25181B',
+        'light-surface-variant': '#FBDAE0',
+        'light-on-surface-variant': '#574146',
+        'light-outline': '#8B7076',
+        'light-outline-variant': '#DEBFC4',
+        'light-inverse-surface': '#3B2D30',
+        'light-inverse-on-surface': '#FFECEF',
+        'light-inverse-primary': '#FFB1C3',
+        'dark-primary': '#FFB1C3',
+        'dark-on-primary': '#66002D',
+        'dark-primary-container': '#9D174D',
+        'dark-on-primary-container': '#FFAFC2',
+        'dark-secondary': '#FFB68E',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#AB4C00',
+        'dark-on-secondary-container': '#FFE2D5',
+        'dark-tertiary': '#87D990',
+        'dark-on-tertiary': '#003913',
+        'dark-tertiary-container': '#005F25',
+        'dark-on-tertiary-container': '#85D78F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1C1013',
+        'dark-on-background': '#F4DDE0',
+        'dark-surface': '#1C1013',
+        'dark-surface-dim': '#1C1013',
+        'dark-surface-bright': '#443538',
+        'dark-surface-container-lowest': '#160B0E',
+        'dark-surface-container-low': '#25181B',
+        'dark-surface-container': '#291C1F',
+        'dark-surface-container-high': '#342629',
+        'dark-surface-container-highest': '#3F3134',
+        'dark-on-surface': '#F4DDE0',
+        'dark-surface-variant': '#574146',
+        'dark-on-surface-variant': '#DEBFC4',
+        'dark-outline': '#A68A8F',
+        'dark-outline-variant': '#574146',
+        'dark-inverse-surface': '#F4DDE0',
+        'dark-inverse-on-surface': '#3B2D30',
+        'dark-inverse-primary': '#AF275A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Boogaloo"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Bricolage Grotesque"', 'sans-serif'],
+        'label': ['"Bricolage Grotesque"', 'sans-serif'],
+        'mono': ['"Courier Prime"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;family=Bricolage+Grotesque:opsz,wght@12..96,400..700&amp;family=Courier+Prime:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Shell -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-4 md:px-page-margin h-16 flex items-center justify-between gap-4">
+        <a href="#top" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+          <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]">search</span>
+          </span>
+          <span class="font-headline text-headline-md text-light-on-surface tracking-tight" data-design-text-token="headline-md">WaldoGifted</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-6">
+          <a href="#recommendations" class="font-body text-label-lg text-light-primary border-b-2 border-light-primary py-1" data-design-text-token="label-lg">Recommendations</a>
+          <a href="#tier-tonight" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Tonight Rescue</a>
+          <a href="#tier-grand" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Grand Gestures</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <button id="saved-list-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Shortlist</span>
+            <span id="saved-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-light-primary text-light-on-primary tabular-nums">
+              <span class="font-body text-label-sm" data-design-text-token="label-sm">0</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="top" class="flex-1 max-w-[1280px] w-full mx-auto px-4 md:px-page-margin py-8 md:py-12 flex flex-col gap-12">
+
+      <!-- Hero + Scenario Picker -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 flex flex-col gap-6">
+          <div class="flex flex-col gap-3">
+            <span data-component-id="badge-status-warning" data-component-type="badge" data-component-variant="warning" role="status" class="self-start inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary text-light-on-secondary">
+              <span class="material-symbols-outlined text-[15px]" aria-hidden="true">explore</span>
+              <span class="font-body text-label-sm" data-design-text-token="label-sm">Seek &amp; Find Recovery Guide</span>
+            </span>
+            <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">Spot the right gift before dinner.</h1>
+            <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">Pick the moment you are making up for, then browse gifts sorted by how fast they rescue the evening—from same-hour perfume to a weekend in Paris.</p>
+          </div>
+
+          <!-- Scenario Chips -->
+          <div class="flex flex-col gap-3">
+            <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">What happened?</span>
+            <div id="scenario-chips" class="flex flex-wrap items-center gap-2.5" role="group" aria-label="Apology scenarios">
+              <button data-scenario="anniversary" data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" class="scenario-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-primary text-light-on-primary border border-light-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Forgot Anniversary</span>
+              </button>
+
+              <button data-scenario="dinner" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="scenario-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Missed Dinner</span>
+              </button>
+
+              <button data-scenario="birthday" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="scenario-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Late Birthday Gift</span>
+              </button>
+
+              <button data-scenario="peace" data-component-id="chip-action" data-component-type="chip" data-component-variant="action" aria-pressed="false" type="button" class="scenario-chip inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Spontaneous Peace Offering</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Active Scenario Guidance Strip -->
+          <div class="rounded-lg bg-light-surface-container-low border border-light-outline-variant px-4 py-3 flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="material-symbols-outlined text-[22px] text-light-primary shrink-0" aria-hidden="true">tips_and_updates</span>
+              <p id="scenario-advice" class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">
+                <strong>Anniversary rescue:</strong> Pair a same-hour scent or bouquet tonight with a concrete weekend reservation.
+              </p>
+            </div>
+            <span id="scenario-severity" class="font-mono text-mono-md text-light-primary shrink-0 tabular-nums" data-design-text-token="mono-md">High Stakes</span>
+          </div>
+        </div>
+
+        <!-- Storybook Seek-and-Find Scene -->
+        <div class="lg:col-span-5">
+          <div class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden">
+            <img src="waldo3.jpg" alt="Storybook European street market illustration with hidden gift clues" class="w-full aspect-[16/10] object-cover">
+            <div class="px-5 py-3.5 bg-light-surface-container-lowest border-t border-light-outline-variant flex items-center justify-between gap-3">
+              <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">6 curated recovery gifts spotted nearby</span>
+              <span data-component-id="badge-status-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-tertiary text-light-on-tertiary shrink-0">
+                <span class="font-body text-label-sm" data-design-text-token="label-sm">Ready Today</span>
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Urgency Tier Filter Bar -->
+      <section id="recommendations" class="flex flex-col gap-8">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-light-outline-variant pb-4">
+          <div>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Recommendations by Urgency Tier</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Choose how fast you need to turn things around.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Filter urgency tiers">
+            <button type="button" data-tier-filter="all" class="tier-filter-btn px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary font-body text-label-lg transition-colors duration-state-change">All Tiers</button>
+            <button type="button" data-tier-filter="tonight" class="tier-filter-btn px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-body text-label-lg transition-colors duration-state-change">Tonight</button>
+            <button type="button" data-tier-filter="weekend" class="tier-filter-btn px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-body text-label-lg transition-colors duration-state-change">This Weekend</button>
+            <button type="button" data-tier-filter="grand" class="tier-filter-btn px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container-low font-body text-label-lg transition-colors duration-state-change">Grand Gesture</button>
+          </div>
+        </div>
+
+        <!-- Lane 1: Tonight Rescue -->
+        <section id="tier-tonight" data-lane="tonight" class="urgency-lane flex flex-col gap-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+              <span data-component-id="badge-status-warning" data-component-type="badge" data-component-variant="warning" role="status" class="self-start inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary text-light-on-secondary shrink-0">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">bolt</span>
+                <span class="font-body text-label-sm" data-design-text-token="label-sm">Tier 1 · Tonight Rescue</span>
+              </span>
+              <h3 class="font-body text-headline-md text-light-on-surface" data-design-text-token="headline-md">Small &amp; Immediate (Under $100)</h3>
+            </div>
+            <span class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">Arrives in 90 min – 2 hrs</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <!-- Card 1: Perfume -->
+            <article data-gift-id="perfume" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-state-change ease-state-change">
+              <div>
+                <div class="relative">
+                  <img src="waldo2.jpg" alt="Crystal rose perfume bottle with crimson ribbon" class="w-full h-56 object-cover">
+                  <span data-component-id="badge-status-success" data-component-type="badge" data-component-variant="success" role="status" class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-tertiary text-light-on-tertiary">
+                    <span class="font-body text-label-sm" data-design-text-token="label-sm">Arrives in 2 hrs</span>
+                  </span>
+                </div>
+                <div class="p-5 flex flex-col gap-2.5">
+                  <header class="flex items-start justify-between gap-3">
+                    <div>
+                      <h4 class="font-body text-title-lg text-light-on-surface" data-design-text-token="title-lg">Atelier Rose Eau de Parfum</h4>
+                      <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Hand-wrapped flacon · Calligraphy note</p>
+                    </div>
+                    <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0" data-design-text-token="mono-md">$68</span>
+                  </header>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">A classic small-but-thoughtful rescue: small-batch Damascus rose scent with a wax-sealed apology card tucked inside.</p>
+                </div>
+              </div>
+              <footer class="px-5 py-4 border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-3">
+                <span class="font-body text-label-sm text-light-tertiary tabular-nums" data-design-text-token="label-sm">84% Forgiveness Score</span>
+                <button type="button" data-open-gift="perfume" class="inline-flex items-center justify-center px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-body text-label-lg" data-design-text-token="label-lg">Spot This Gift</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 2: Flowers -->
+            <article data-gift-id="flowers" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-state-change ease-state-change">
+              <div>
+                <div class="relative">
+                  <img src="waldo8.jpg" alt="Peony and garden rose bouquet wrapped in striped paper" class="w-full h-56 object-cover">
+                  <span data-component-id="badge-status-success" data-component-type="badge" data-component-variant="success" role="status" class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-tertiary text-light-on-tertiary">
+                    <span class="font-body text-label-sm" data-design-text-token="label-sm">Arrives in 90 min</span>
+                  </span>
+                </div>
+                <div class="p-5 flex flex-col gap-2.5">
+                  <header class="flex items-start justify-between gap-3">
+                    <div>
+                      <h4 class="font-body text-title-lg text-light-on-surface" data-design-text-token="title-lg">Midnight Peony Bouquet</h4>
+                      <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Local florist courier · Striped wrap</p>
+                    </div>
+                    <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0" data-design-text-token="mono-md">$85</span>
+                  </header>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Twenty-four blush peonies and crimson garden roses delivered to their doorstep before you even get home.</p>
+                </div>
+              </div>
+              <footer class="px-5 py-4 border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-3">
+                <span class="font-body text-label-sm text-light-tertiary tabular-nums" data-design-text-token="label-sm">88% Forgiveness Score</span>
+                <button type="button" data-open-gift="flowers" class="inline-flex items-center justify-center px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-body text-label-lg" data-design-text-token="label-lg">Spot This Gift</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- Lane 2: Weekend Recovery -->
+        <section id="tier-weekend" data-lane="weekend" class="urgency-lane flex flex-col gap-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+              <span data-component-id="badge-tier-weekend" data-component-type="badge" data-component-variant="status" role="status" class="self-start inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container shrink-0">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">calendar_today</span>
+                <span class="font-body text-label-sm" data-design-text-token="label-sm">Tier 2 · Weekend Recovery</span>
+              </span>
+              <h3 class="font-body text-headline-md text-light-on-surface" data-design-text-token="headline-md">Thoughtful Experiences ($150–$450)</h3>
+            </div>
+            <span class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">Confirmed for this week</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <!-- Card 3: Spa -->
+            <article data-gift-id="spa" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-state-change ease-state-change">
+              <div>
+                <div class="relative">
+                  <img src="waldo7.jpg" alt="Luxury couples spa gift box and wax-sealed voucher" class="w-full h-56 object-cover">
+                  <span data-component-id="badge-status-success" data-component-type="badge" data-component-variant="success" role="status" class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-tertiary text-light-on-tertiary">
+                    <span class="font-body text-label-sm" data-design-text-token="label-sm">Instant Voucher</span>
+                  </span>
+                </div>
+                <div class="p-5 flex flex-col gap-2.5">
+                  <header class="flex items-start justify-between gap-3">
+                    <div>
+                      <h4 class="font-body text-title-lg text-light-on-surface" data-design-text-token="title-lg">Botanical Couples Spa Day</h4>
+                      <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Saturday afternoon · Thermal suite</p>
+                    </div>
+                    <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0" data-design-text-token="mono-md">$260</span>
+                  </header>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Ninety-minute aromatherapy massage, private cedar sauna, and herbal tea lounge reserved for Saturday at 2 PM.</p>
+                </div>
+              </div>
+              <footer class="px-5 py-4 border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-3">
+                <span class="font-body text-label-sm text-light-tertiary tabular-nums" data-design-text-token="label-sm">92% Forgiveness Score</span>
+                <button type="button" data-open-gift="spa" class="inline-flex items-center justify-center px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-body text-label-lg" data-design-text-token="label-lg">Spot This Gift</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 4: Dinner -->
+            <article data-gift-id="dinner" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-state-change ease-state-change">
+              <div>
+                <div class="relative">
+                  <img src="waldo5.jpg" alt="Candlelit bistro tasting menu table for two" class="w-full h-56 object-cover">
+                  <span data-component-id="badge-status-success" data-component-type="badge" data-component-variant="success" role="status" class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-tertiary text-light-on-tertiary">
+                    <span class="font-body text-label-sm" data-design-text-token="label-sm">Table Held Tonight</span>
+                  </span>
+                </div>
+                <div class="p-5 flex flex-col gap-2.5">
+                  <header class="flex items-start justify-between gap-3">
+                    <div>
+                      <h4 class="font-body text-title-lg text-light-on-surface" data-design-text-token="title-lg">Chef&#39;s Candlelit Tasting</h4>
+                      <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">7-course menu · Wine pairing</p>
+                    </div>
+                    <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0" data-design-text-token="mono-md">$340</span>
+                  </header>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Corner booth at Maison Rouge with champagne on arrival and zero awkward waiting at the host stand.</p>
+                </div>
+              </div>
+              <footer class="px-5 py-4 border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-3">
+                <span class="font-body text-label-sm text-light-tertiary tabular-nums" data-design-text-token="label-sm">95% Forgiveness Score</span>
+                <button type="button" data-open-gift="dinner" class="inline-flex items-center justify-center px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-body text-label-lg" data-design-text-token="label-lg">Spot This Gift</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+        <!-- Lane 3: Grand Gesture -->
+        <section id="tier-grand" data-lane="grand" class="urgency-lane flex flex-col gap-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+              <span data-component-id="badge-tier-grand" data-component-type="badge" data-component-variant="status" role="status" class="self-start inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-primary text-light-on-primary shrink-0">
+                <span class="material-symbols-outlined text-[15px]" aria-hidden="true">flight_takeoff</span>
+                <span class="font-body text-label-sm" data-design-text-token="label-sm">Tier 3 · All-Out Rescue</span>
+              </span>
+              <h3 class="font-body text-headline-md text-light-on-surface" data-design-text-token="headline-md">Unforgettable Getaways ($1,500+)</h3>
+            </div>
+            <span class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">Departs this Friday</span>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <!-- Card 5: Paris -->
+            <article data-gift-id="paris" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-state-change ease-state-change">
+              <div>
+                <div class="relative">
+                  <img src="waldo6.jpg" alt="Romantic Parisian balcony overlooking the Eiffel Tower at sunset" class="w-full h-56 object-cover">
+                  <span data-component-id="badge-status-success" data-component-type="badge" data-component-variant="success" role="status" class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-tertiary text-light-on-tertiary">
+                    <span class="font-body text-label-sm" data-design-text-token="label-sm">Departs Friday</span>
+                  </span>
+                </div>
+                <div class="p-5 flex flex-col gap-2.5">
+                  <header class="flex items-start justify-between gap-3">
+                    <div>
+                      <h4 class="font-body text-title-lg text-light-on-surface" data-design-text-token="title-lg">Romantic Trip to Paris</h4>
+                      <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">3 nights · Saint-Germain balcony suite</p>
+                    </div>
+                    <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0" data-design-text-token="mono-md">$1,850</span>
+                  </header>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Direct flights, Eiffel-view terrace, and a private sunset Seine cruise. Guaranteed to turn a forgotten anniversary into a legend.</p>
+                </div>
+              </div>
+              <footer class="px-5 py-4 border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-3">
+                <span class="font-body text-label-sm text-light-tertiary tabular-nums" data-design-text-token="label-sm">99% Forgiveness Score</span>
+                <button type="button" data-open-gift="paris" class="inline-flex items-center justify-center px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-body text-label-lg" data-design-text-token="label-lg">Spot This Gift</span>
+                </button>
+              </footer>
+            </article>
+
+            <!-- Card 6: Amalfi -->
+            <article data-gift-id="amalfi" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-state-change ease-state-change">
+              <div>
+                <div class="relative">
+                  <img src="waldo4.jpg" alt="Sunny Amalfi cliffside terrace overlooking turquoise sea" class="w-full h-56 object-cover">
+                  <span data-component-id="badge-status-success" data-component-type="badge" data-component-variant="success" role="status" class="absolute top-3 left-3 inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-light-tertiary text-light-on-tertiary">
+                    <span class="font-body text-label-sm" data-design-text-token="label-sm">Departs Saturday</span>
+                  </span>
+                </div>
+                <div class="p-5 flex flex-col gap-2.5">
+                  <header class="flex items-start justify-between gap-3">
+                    <div>
+                      <h4 class="font-body text-title-lg text-light-on-surface" data-design-text-token="title-lg">Amalfi Cliffside Escape</h4>
+                      <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">4 nights · Positano lemon-grove villa</p>
+                    </div>
+                    <span class="font-mono text-mono-md text-light-primary tabular-nums shrink-0" data-design-text-token="mono-md">$2,400</span>
+                  </header>
+                  <p class="font-body text-body-md text-light-on-surface-variant text-pretty" data-design-text-token="body-md">Private boat charter along the coast, cliffside aperitivo, and printable boarding passes ready to slip into an envelope tonight.</p>
+                </div>
+              </div>
+              <footer class="px-5 py-4 border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-between gap-3">
+                <span class="font-body text-label-sm text-light-tertiary tabular-nums" data-design-text-token="label-sm">100% Forgiveness Score</span>
+                <button type="button" data-open-gift="amalfi" class="inline-flex items-center justify-center px-4 py-2 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                  <span class="font-body text-label-lg" data-design-text-token="label-lg">Spot This Gift</span>
+                </button>
+              </footer>
+            </article>
+          </div>
+        </section>
+
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low">
+      <div class="max-w-[1280px] mx-auto px-4 md:px-page-margin py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">WaldoGifted — Seek-and-find apology concierge.</p>
+        <p class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">Same-hour couriers &amp; instant getaways</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Gift Inspection Modal -->
+  <div id="gift-modal" class="hidden fixed inset-0 z-50 bg-light-on-surface/50 flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-lg rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-lg overflow-hidden">
+      <div class="px-6 py-4 border-b border-light-outline-variant flex items-center justify-between gap-4">
+        <h3 id="modal-title" class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">Gift Details</h3>
+        <button id="close-modal-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Close dialog" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]">close</span>
+        </button>
+      </div>
+      <div class="p-6 flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-3">
+          <span id="modal-eta" class="inline-flex items-center px-2.5 py-1 rounded-full bg-light-tertiary text-light-on-tertiary font-body text-label-sm">Arrives in 2 hrs</span>
+          <span id="modal-price" class="font-mono text-mono-md text-light-primary tabular-nums">$68</span>
+        </div>
+        <p id="modal-desc" class="font-body text-body-md text-light-on-surface-variant"></p>
+        <div class="rounded bg-light-surface-container-low border border-light-outline-variant p-4 flex flex-col gap-1.5">
+          <span class="font-body text-label-sm text-light-primary">Suggested card note</span>
+          <p id="modal-note" class="font-body text-body-md text-light-on-surface italic"></p>
+        </div>
+      </div>
+      <div class="px-6 py-4 border-t border-light-outline-variant bg-light-surface-container-low flex items-center justify-end gap-3">
+        <button id="modal-save-btn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Add to Shortlist</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var scenarios = {
+        anniversary: {
+          advice: "<strong>Anniversary rescue:</strong> Pair a same-hour scent or bouquet tonight with a concrete weekend reservation.",
+          severity: "High Stakes"
+        },
+        dinner: {
+          advice: "<strong>Missed dinner:</strong> Send a fast apology bouquet first, then lock in a candlelit tasting for tomorrow.",
+          severity: "Medium Stakes"
+        },
+        birthday: {
+          advice: "<strong>Late birthday gift:</strong> Frame it as a surprise multi-day celebration with an instant spa voucher.",
+          severity: "Medium-High"
+        },
+        peace: {
+          advice: "<strong>Peace offering:</strong> A thoughtful perfume or spontaneous weekend getaway turns a rough week around.",
+          severity: "Thoughtful"
+        }
+      };
+
+      var gifts = {
+        perfume: {
+          title: "Atelier Rose Eau de Parfum",
+          eta: "Arrives in 2 hrs",
+          price: "$68",
+          desc: "Small-batch Damascus rose scent delivered by local courier in a crimson-ribboned gift box.",
+          note: "\"I may have lost track of the clock, never of how much you mean to me.\""
+        },
+        flowers: {
+          title: "Midnight Peony Bouquet",
+          eta: "Arrives in 90 min",
+          price: "$85",
+          desc: "Twenty-four blush peonies and crimson garden roses wrapped in signature striped paper.",
+          note: "\"Starting the evening over—these are just chapter one.\""
+        },
+        spa: {
+          title: "Botanical Couples Spa Day",
+          eta: "Instant Voucher",
+          price: "$260",
+          desc: "Ninety-minute aromatherapy massage and private thermal suite booked for Saturday afternoon.",
+          note: "\"No phones, no errands—just two hours where we slow down together.\""
+        },
+        dinner: {
+          title: "Chef's Candlelit Tasting",
+          eta: "Table Held Tonight",
+          price: "$340",
+          desc: "Seven-course seasonal tasting menu with sommelier pairing at Maison Rouge.",
+          note: "\"Our table is waiting. Leave the calendar to me tonight.\""
+        },
+        paris: {
+          title: "Romantic Trip to Paris",
+          eta: "Departs Friday",
+          price: "$1,850",
+          desc: "Three nights in a Saint-Germain balcony suite with direct flights and a private Seine dinner cruise.",
+          note: "\"Pack your coat—we're spending the weekend in Paris.\""
+        },
+        amalfi: {
+          title: "Amalfi Cliffside Escape",
+          eta: "Departs Saturday",
+          price: "$2,400",
+          desc: "Four nights in a Positano villa with a private coastal boat charter and printable boarding passes.",
+          note: "\"Forgive the delay—I booked us four days of lemon groves and sea breeze.\""
+        }
+      };
+
+      var shortlisted = new Set();
+      var activeGiftId = null;
+
+      var scenarioChips = document.querySelectorAll(".scenario-chip");
+      var adviceEl = document.getElementById("scenario-advice");
+      var severityEl = document.getElementById("scenario-severity");
+
+      scenarioChips.forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          var key = chip.getAttribute("data-scenario");
+          scenarioChips.forEach(function (c) {
+            c.setAttribute("aria-pressed", "false");
+            c.classList.remove("bg-light-primary", "text-light-on-primary", "border-light-primary");
+            c.classList.add("bg-light-surface-container-lowest", "text-light-on-surface", "border-light-outline-variant");
+          });
+          chip.setAttribute("aria-pressed", "true");
+          chip.classList.remove("bg-light-surface-container-lowest", "text-light-on-surface", "border-light-outline-variant");
+          chip.classList.add("bg-light-primary", "text-light-on-primary", "border-light-primary");
+
+          if (scenarios[key]) {
+            adviceEl.innerHTML = scenarios[key].advice;
+            severityEl.textContent = scenarios[key].severity;
+          }
+        });
+      });
+
+      var tierBtns = document.querySelectorAll(".tier-filter-btn");
+      var lanes = document.querySelectorAll(".urgency-lane");
+
+      tierBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var tier = btn.getAttribute("data-tier-filter");
+          tierBtns.forEach(function (b) {
+            b.classList.remove("bg-light-primary", "text-light-on-primary");
+            b.classList.add("bg-light-surface-container-lowest", "text-light-on-surface", "border", "border-light-outline-variant");
+          });
+          btn.classList.remove("bg-light-surface-container-lowest", "text-light-on-surface", "border", "border-light-outline-variant");
+          btn.classList.add("bg-light-primary", "text-light-on-primary");
+
+          lanes.forEach(function (lane) {
+            if (tier === "all" || lane.getAttribute("data-lane") === tier) {
+              lane.classList.remove("hidden");
+            } else {
+              lane.classList.add("hidden");
+            }
+          });
+        });
+      });
+
+      var modal = document.getElementById("gift-modal");
+      var modalTitle = document.getElementById("modal-title");
+      var modalEta = document.getElementById("modal-eta");
+      var modalPrice = document.getElementById("modal-price");
+      var modalDesc = document.getElementById("modal-desc");
+      var modalNote = document.getElementById("modal-note");
+      var closeModalBtn = document.getElementById("close-modal-btn");
+      var modalSaveBtn = document.getElementById("modal-save-btn");
+      var savedCountBadge = document.getElementById("saved-count-badge").querySelector("span");
+
+      document.querySelectorAll("[data-open-gift]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var id = btn.getAttribute("data-open-gift");
+          var gift = gifts[id];
+          if (!gift) return;
+          activeGiftId = id;
+          modalTitle.textContent = gift.title;
+          modalEta.textContent = gift.eta;
+          modalPrice.textContent = gift.price;
+          modalDesc.textContent = gift.desc;
+          modalNote.textContent = gift.note;
+          modal.classList.remove("hidden");
+        });
+      });
+
+      closeModalBtn.addEventListener("click", function () {
+        modal.classList.add("hidden");
+      });
+
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) modal.classList.add("hidden");
+      });
+
+      modalSaveBtn.addEventListener("click", function () {
+        if (activeGiftId) {
+          shortlisted.add(activeGiftId);
+          savedCountBadge.textContent = String(shortlisted.size);
+        }
+        modal.classList.add("hidden");
+      });
+    })();
+  </script>
+
+
+</body></html>

@@ -1,0 +1,12 @@
+D:\Projects\CloudBrew\2026\Demo\WaldoGifted.Agents\bin\Debug\net10.0\WaldoGifted.Agents.deps.json
+D:\Projects\CloudBrew\2026\Demo\WaldoGifted.Agents\bin\Debug\net10.0\WaldoGifted.Agents.dll
+D:\Projects\CloudBrew\2026\Demo\WaldoGifted.Agents\bin\Debug\net10.0\WaldoGifted.Agents.pdb
+D:\Projects\CloudBrew\2026\Demo\WaldoGifted.Agents\obj\Debug\net10.0\WaldoGifted.Agents.csproj.AssemblyReference.cache
+D:\Projects\CloudBrew\2026\Demo\WaldoGifted.Agents\obj\Debug\net10.0\WaldoGifted.Agents.GeneratedMSBuildEditorConfig.editorconfig
+D:\Projects\CloudBrew\2026\Demo\WaldoGifted.Agents\obj\Debug\net10.0\WaldoGifted.Agents.AssemblyInfoInputs.cache
+D:\Projects\CloudBrew\2026\Demo\WaldoGifted.Agents\obj\Debug\net10.0\WaldoGifted.Agents.AssemblyInfo.cs
+D:\Projects\CloudBrew\2026\Demo\WaldoGifted.Agents\obj\Debug\net10.0\WaldoGifted.Agents.csproj.CoreCompileInputs.cache
+D:\Projects\CloudBrew\2026\Demo\WaldoGifted.Agents\obj\Debug\net10.0\WaldoGifted.Agents.dll
+D:\Projects\CloudBrew\2026\Demo\WaldoGifted.Agents\obj\Debug\net10.0\refint\WaldoGifted.Agents.dll
+D:\Projects\CloudBrew\2026\Demo\WaldoGifted.Agents\obj\Debug\net10.0\WaldoGifted.Agents.pdb
+D:\Projects\CloudBrew\2026\Demo\WaldoGifted.Agents\obj\Debug\net10.0\ref\WaldoGifted.Agents.dll

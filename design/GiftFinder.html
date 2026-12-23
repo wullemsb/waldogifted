@@ -1,0 +1,437 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WaldoGifted — The Gift Finder Scene</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent': '#B45309',
+        'light-primary': '#780037',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#9D174D',
+        'light-on-primary-container': '#FFAFC2',
+        'light-secondary': '#9B4500',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FD8A42',
+        'light-on-secondary-container': '#682C00',
+        'light-tertiary': '#004519',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005F25',
+        'light-on-tertiary-container': '#85D78F',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFF8F7',
+        'light-on-background': '#25181B',
+        'light-surface': '#FFF8F7',
+        'light-surface-dim': '#EBD4D8',
+        'light-surface-bright': '#FFF8F7',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FFF0F2',
+        'light-surface-container': '#FFE8EC',
+        'light-surface-container-high': '#FAE3E6',
+        'light-surface-container-highest': '#F4DDE0',
+        'light-on-surface': '#25181B',
+        'light-surface-variant': '#FBDAE0',
+        'light-on-surface-variant': '#574146',
+        'light-outline': '#8B7076',
+        'light-outline-variant': '#DEBFC4',
+        'light-inverse-surface': '#3B2D30',
+        'light-inverse-on-surface': '#FFECEF',
+        'light-inverse-primary': '#FFB1C3',
+        'dark-primary': '#FFB1C3',
+        'dark-on-primary': '#66002D',
+        'dark-primary-container': '#9D174D',
+        'dark-on-primary-container': '#FFAFC2',
+        'dark-secondary': '#FFB68E',
+        'dark-on-secondary': '#532200',
+        'dark-secondary-container': '#AB4C00',
+        'dark-on-secondary-container': '#FFE2D5',
+        'dark-tertiary': '#87D990',
+        'dark-on-tertiary': '#003913',
+        'dark-tertiary-container': '#005F25',
+        'dark-on-tertiary-container': '#85D78F',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#1C1013',
+        'dark-on-background': '#F4DDE0',
+        'dark-surface': '#1C1013',
+        'dark-surface-dim': '#1C1013',
+        'dark-surface-bright': '#443538',
+        'dark-surface-container-lowest': '#160B0E',
+        'dark-surface-container-low': '#25181B',
+        'dark-surface-container': '#291C1F',
+        'dark-surface-container-high': '#342629',
+        'dark-surface-container-highest': '#3F3134',
+        'dark-on-surface': '#F4DDE0',
+        'dark-surface-variant': '#574146',
+        'dark-on-surface-variant': '#DEBFC4',
+        'dark-outline': '#A68A8F',
+        'dark-outline-variant': '#574146',
+        'dark-inverse-surface': '#F4DDE0',
+        'dark-inverse-on-surface': '#3B2D30',
+        'dark-inverse-primary': '#AF275A',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Boogaloo"', 'sans-serif'],
+        'title': ['"Bricolage Grotesque"', 'sans-serif'],
+        'body': ['"Bricolage Grotesque"', 'sans-serif'],
+        'label': ['"Bricolage Grotesque"', 'sans-serif'],
+        'mono': ['"Courier Prime"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '54px', letterSpacing: '0px', fontWeight: '400' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['20px', { lineHeight: '26px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '700' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;family=Bricolage+Grotesque:opsz,wght@12..96,400..700&amp;family=Courier+Prime:wght@700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Navigation Shell (matches sibling screen verbatim) -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-4 md:px-page-margin h-16 flex items-center justify-between gap-4">
+        <a href="../gift-recommendations/GiftRecommendations.html" class="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded-sm">
+          <span class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[20px]">search</span>
+          </span>
+          <span class="font-headline text-headline-md text-light-on-surface tracking-tight" data-design-text-token="headline-md">WaldoGifted</span>
+        </a>
+
+        <nav aria-label="Primary" class="hidden md:flex items-center gap-6">
+          <a href="../gift-recommendations/GiftRecommendations.html" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Recommendations</a>
+          <a href="../gift-recommendations/GiftRecommendations.html#tier-tonight" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Tonight Rescue</a>
+          <a href="../gift-recommendations/GiftRecommendations.html#tier-grand" class="font-body text-label-lg text-light-on-surface-variant hover:text-light-on-surface py-1 transition-colors duration-state-change" data-design-text-token="label-lg">Grand Gestures</a>
+        </nav>
+
+        <div class="flex items-center gap-3">
+          <button id="saved-list-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded bg-light-surface-container-low text-light-primary border border-light-outline-variant hover:bg-light-surface-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Shortlist</span>
+            <span id="saved-count-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-light-primary text-light-on-primary tabular-nums">
+              <span class="font-body text-label-sm" data-design-text-token="label-sm">0</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-4 md:px-page-margin py-8 md:py-10 flex flex-col gap-8">
+
+      <!-- Scene Header & Controls -->
+      <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="flex flex-col gap-2.5">
+          <span data-component-id="badge-status-warning" data-component-type="badge" data-component-variant="warning" role="status" class="self-start inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-light-secondary text-light-on-secondary">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">travel_explore</span>
+            <span class="font-body text-label-sm" data-design-text-token="label-sm">Interactive Seek-and-Find</span>
+          </span>
+          <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-headline text-display-lg-mobile md:text-display-lg text-light-on-surface text-balance">Find the 5 hidden rescue gifts.</h1>
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">Scan the plaza to spot each apology gift—from a bottle of rose perfume at the street cart to a last-minute trip to Paris.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-light-surface-container-low border border-light-outline-variant">
+            <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">Spotted:</span>
+            <span id="spotted-counter" class="font-mono text-mono-md text-light-primary tabular-nums" data-design-text-token="mono-md">1 / 5</span>
+          </div>
+          <button id="reveal-all-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">visibility</span>
+            <span class="font-body text-label-lg" data-design-text-token="label-lg">Reveal All Clues</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Clue Checklist Bar -->
+      <section aria-label="Hidden gift clues" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant p-4 flex flex-wrap items-center gap-2.5">
+        <span class="font-body text-label-lg text-light-on-surface-variant mr-2" data-design-text-token="label-lg">Clue list:</span>
+
+        <button type="button" data-clue="perfume" class="clue-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-tertiary text-light-on-tertiary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Rose Perfume ($68)</span>
+        </button>
+
+        <button type="button" data-clue="flowers" class="clue-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">search</span>
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Peony Bouquet ($85)</span>
+        </button>
+
+        <button type="button" data-clue="spa" class="clue-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">search</span>
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Couples Spa ($260)</span>
+        </button>
+
+        <button type="button" data-clue="dinner" class="clue-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">search</span>
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Candlelit Tasting ($340)</span>
+        </button>
+
+        <button type="button" data-clue="paris" class="clue-pill inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[16px] text-light-primary" aria-hidden="true">search</span>
+          <span class="font-body text-label-lg" data-design-text-token="label-lg">Paris Getaway ($1,850)</span>
+        </button>
+      </section>
+
+      <!-- Interactive Seek-and-Find Panorama -->
+      <section aria-label="Where is Waldo style gift plaza" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden">
+        <div class="relative w-full">
+          <img src="waldo1.jpg" alt="Bustling Where is Waldo style European plaza with five hidden apology gifts" class="w-full aspect-[16/9] object-cover block">
+
+          <!-- Hotspot 1: Rose Perfume (bottom-left, pre-spotted) -->
+          <button type="button" data-hotspot="perfume" aria-label="Spot Rose Perfume" class="hotspot-btn absolute left-[14%] top-[68%] -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-light-tertiary/90 text-light-on-tertiary border-2 border-light-surface-container-lowest shadow-md flex items-center justify-center hover:scale-110 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-[22px]">check</span>
+          </button>
+
+          <!-- Hotspot 2: Peony Bouquet (center-left) -->
+          <button type="button" data-hotspot="flowers" aria-label="Spot Peony Bouquet" class="hotspot-btn absolute left-[32%] top-[56%] -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-light-surface-container-lowest/90 text-light-primary border-2 border-light-primary shadow-md flex items-center justify-center hover:scale-110 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-[22px]">search</span>
+          </button>
+
+          <!-- Hotspot 3: Couples Spa (center) -->
+          <button type="button" data-hotspot="spa" aria-label="Spot Couples Spa" class="hotspot-btn absolute left-[52%] top-[48%] -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-light-surface-container-lowest/90 text-light-primary border-2 border-light-primary shadow-md flex items-center justify-center hover:scale-110 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-[22px]">search</span>
+          </button>
+
+          <!-- Hotspot 4: Candlelit Tasting (right) -->
+          <button type="button" data-hotspot="dinner" aria-label="Spot Candlelit Tasting" class="hotspot-btn absolute left-[72%] top-[64%] -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-light-surface-container-lowest/90 text-light-primary border-2 border-light-primary shadow-md flex items-center justify-center hover:scale-110 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-[22px]">search</span>
+          </button>
+
+          <!-- Hotspot 5: Paris Getaway (upper-right) -->
+          <button type="button" data-hotspot="paris" aria-label="Spot Paris Getaway" class="hotspot-btn absolute left-[84%] top-[28%] -translate-x-1/2 -translate-y-1/2 w-12 h-12 rounded-full bg-light-surface-container-lowest/90 text-light-primary border-2 border-light-primary shadow-md flex items-center justify-center hover:scale-110 transition-transform duration-state-change">
+            <span class="material-symbols-outlined text-[22px]">search</span>
+          </button>
+        </div>
+
+        <div class="px-5 py-3.5 bg-light-surface-container-low border-t border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Click any magnifying glass in the plaza—or tap a clue pill above—to unlock that gift.</p>
+          <a href="../gift-recommendations/GiftRecommendations.html" class="font-body text-label-lg text-light-primary hover:underline shrink-0" data-design-text-token="label-lg">View all urgency tiers →</a>
+        </div>
+      </section>
+
+      <!-- Active Spotted Gift Spotlight -->
+      <section aria-label="Spotted gift spotlight" class="flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-4">
+          <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Latest Spotted Gift</h2>
+          <span id="spotlight-tier" class="font-mono text-mono-md text-light-secondary" data-design-text-token="mono-md">Tier 1 · Tonight Rescue</span>
+        </div>
+
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-sm overflow-hidden grid grid-cols-1 md:grid-cols-12 items-stretch">
+          <div class="md:col-span-4">
+            <img id="spotlight-img" src="waldo2.jpg" alt="Atelier Rose Eau de Parfum" class="w-full h-56 md:h-full object-cover">
+          </div>
+          <div class="md:col-span-8 p-6 flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-start justify-between gap-4">
+                <div>
+                  <h3 id="spotlight-title" class="font-body text-headline-md text-light-on-surface" data-design-text-token="headline-md">Atelier Rose Eau de Parfum</h3>
+                  <p id="spotlight-eta" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Arrives in 2 hrs · Hand-wrapped crimson ribbon</p>
+                </div>
+                <span id="spotlight-price" class="font-mono text-mono-md text-light-primary tabular-nums shrink-0" data-design-text-token="mono-md">$68</span>
+              </div>
+              <p id="spotlight-desc" class="font-body text-body-lg text-light-on-surface-variant text-pretty" data-design-text-token="body-lg">Spotted near the bottom-left perfume cart: small-batch Damascus rose scent with a wax-sealed apology card tucked inside.</p>
+            </div>
+            <footer class="pt-4 border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-3">
+              <span id="spotlight-score" class="font-body text-label-lg text-light-tertiary tabular-nums" data-design-text-token="label-lg">84% Forgiveness Score</span>
+              <button id="spotlight-save-btn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary hover:bg-light-primary-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark_add</span>
+                <span class="font-body text-label-lg" data-design-text-token="label-lg">Add to Shortlist</span>
+              </button>
+            </footer>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Footer (matches sibling screen verbatim) -->
+    <footer class="border-t border-light-outline-variant bg-light-surface-container-low">
+      <div class="max-w-[1280px] mx-auto px-4 md:px-page-margin py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">WaldoGifted — Seek-and-find apology concierge.</p>
+        <p class="font-mono text-mono-md text-light-on-surface-variant" data-design-text-token="mono-md">Same-hour couriers &amp; instant getaways</p>
+      </div>
+    </footer>
+  </div>
+
+  <script data-stitch-original-script="4653554b91dc1b67===../../images/gift_perfume.jpg|||6fb6d02c5f63e314===../../images/gift_flowers.jpg|||1b22f85b2f92e6f8===../../images/gift_spa.jpg|||c54c83c886036440===../../images/gift_dinner.jpg|||b74ccd438dc92034===../../images/gift_paris.jpg">
+    (function () {
+      var giftData = {
+        perfume: {
+          title: "Atelier Rose Eau de Parfum",
+          tier: "Tier 1 · Tonight Rescue",
+          eta: "Arrives in 2 hrs · Hand-wrapped crimson ribbon",
+          price: "$68",
+          score: "84% Forgiveness Score",
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrCER8RI3PwgZUNqw7sXR_i9WHGP1QR0nqZx0maWwoftnVyOrIZcZrXJNKBbJ0de7aFuWYdIdy4b6Hycw3QYoiYqkBDvzO8ug3AdxWfpMDKbWP2iiDtjV0kNlPjzHOWNfLn23Hgk64oIO_MD7Naq5UrhVOIrOyH0XNL1jh_Cef0jZwydFKGdTbsnge4XJQsJj24yuX-TaJqJENOyJHjTL5M9FEQM57P-W7I39PRt-Bt1t5iZn3Xn",
+          desc: "Spotted near the bottom-left perfume cart: small-batch Damascus rose scent with a wax-sealed apology card tucked inside."
+        },
+        flowers: {
+          title: "Midnight Peony Bouquet",
+          tier: "Tier 1 · Tonight Rescue",
+          eta: "Arrives in 90 min · Striped craft wrap",
+          price: "$85",
+          score: "88% Forgiveness Score",
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrDVwFdngARRV4w_ELEtnoNvcZqcbyqodVu4vb5h9niQK64rV_h8Eo4TVo1l-FwMOvZtQzH5gacMOyWGw-nrS-cSmoCK1FPecb2YBQCGWrwbPVXGXknJXtPHdx542f5gN9rULCcCTefXGnA_i28nlhmKynWWTJyxXLmMUzwpDosmQvpvdXkXN1F1hxnx93lA1-061okhiAVVxm7Q2KNGtZNgW807J6ZH3q_2sOPduhKPRoM4Avy6",
+          desc: "Spotted at the center-left flower stand: twenty-four blush peonies and crimson garden roses delivered before you get home."
+        },
+        spa: {
+          title: "Botanical Couples Spa Day",
+          tier: "Tier 2 · Weekend Recovery",
+          eta: "Instant Voucher · Saturday 2 PM",
+          price: "$260",
+          score: "92% Forgiveness Score",
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrAnTekR5hxmTEfD7koLty4G3gQYtsfmwaT_8EWxysGPSfPCBDMMG0vCS4-BkltkpHFtM84DhHQn01jYatTZ7Fcse1kJH68ZLHLYgvYzcy5THQvXReTpn-RIwY73dwf8m__UKWiNgn7MFt766woxJcuxmylE6M-OzVO9p2fSvNy6VxG1Ca75I8A8Yg4MHvzORN0A3cWs3CndpLo9sSJ0ZODDrc3CHKcKLxxWg0cn0dS7RsQc",
+          desc: "Spotted by the central fountain: ninety-minute aromatherapy massage and private cedar sauna for two."
+        },
+        dinner: {
+          title: "Chef's Candlelit Tasting",
+          tier: "Tier 2 · Weekend Recovery",
+          eta: "Table Held Tonight · 7-Course Menu",
+          price: "$340",
+          score: "95% Forgiveness Score",
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrBQuEWJTAUOK5-x7zhWKGY3fpafeJJKTORCpdi4Tux4c-4RU2icWR-j-3Dv0MLrjoeLj9nwgWc-e3UtaAUfLgk-2EX9-9QnulFx0t7XAeksr7FvsylM43pFT54EixbbiJlxB4Ki0MlOrODIHZsW-EQXhvaXwrQ5kWmu1-jaeWcMHDrHqtchiBIESZkvipsoUNExZDAeOJlscFxSxunzhLleDOIyoiHElL_JJKywkCTFiOC5moY",
+          desc: "Spotted on the right-hand bistro patio: corner booth at Maison Rouge with champagne on arrival."
+        },
+        paris: {
+          title: "Romantic Trip to Paris",
+          tier: "Tier 3 · All-Out Rescue",
+          eta: "Departs Friday · 3 Nights Saint-Germain",
+          price: "$1,850",
+          score: "99% Forgiveness Score",
+          img: "https://lh3.googleusercontent.com/aida/ALJJyrAwUar2LhcvthK4qpAt_JEGJew2kga8OtF_BeDvZoboam4mIljJ1Ni6O1n1dKlGVid2iAnbZOJQ8bfG0bF10c58ldwSK21YgC0QUz3B-12_rZMyB-es5QaZmLYO-dtgYfS4u1BOiNIHqlAq2_gq6O0ZnhhSbAU273YvdIGrjldhM7QrogecEuqTiXOm9Jh-uHCk-n8rtS8FtAKt3nlg7UDtQ_tAhQ1pv3urSrcWFBzHTuChHDg",
+          desc: "Spotted at the upper-right travel kiosk: direct flights, Eiffel-view terrace, and a private sunset Seine cruise."
+        }
+      };
+
+      var spotted = new Set(["perfume"]);
+      var shortlisted = new Set();
+      var currentGift = "perfume";
+
+      var counterEl = document.getElementById("spotted-counter");
+      var savedBadge = document.getElementById("saved-count-badge").querySelector("span");
+      var spotlightImg = document.getElementById("spotlight-img");
+      var spotlightTitle = document.getElementById("spotlight-title");
+      var spotlightTier = document.getElementById("spotlight-tier");
+      var spotlightEta = document.getElementById("spotlight-eta");
+      var spotlightPrice = document.getElementById("spotlight-price");
+      var spotlightDesc = document.getElementById("spotlight-desc");
+      var spotlightScore = document.getElementById("spotlight-score");
+
+      function markSpotted(id) {
+        if (!giftData[id]) return;
+        spotted.add(id);
+        currentGift = id;
+        counterEl.textContent = spotted.size + " / 5";
+
+        var g = giftData[id];
+        spotlightImg.src = g.img;
+        spotlightImg.alt = g.title;
+        spotlightTitle.textContent = g.title;
+        spotlightTier.textContent = g.tier;
+        spotlightEta.textContent = g.eta;
+        spotlightPrice.textContent = g.price;
+        spotlightDesc.textContent = g.desc;
+        spotlightScore.textContent = g.score;
+
+        var spotBtn = document.querySelector('[data-hotspot="' + id + '"]');
+        if (spotBtn) {
+          spotBtn.classList.remove("bg-light-surface-container-lowest/90", "text-light-primary", "border-light-primary");
+          spotBtn.classList.add("bg-light-tertiary/90", "text-light-on-tertiary", "border-light-surface-container-lowest");
+          spotBtn.querySelector("span").textContent = "check";
+        }
+
+        var cluePill = document.querySelector('[data-clue="' + id + '"]');
+        if (cluePill) {
+          cluePill.classList.remove("bg-light-surface-container-low", "text-light-on-surface", "border", "border-light-outline-variant");
+          cluePill.classList.add("bg-light-tertiary", "text-light-on-tertiary");
+          var icon = cluePill.querySelector("span.material-symbols-outlined");
+          icon.classList.remove("text-light-primary");
+          icon.textContent = "check_circle";
+        }
+      }
+
+      document.querySelectorAll("[data-hotspot]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          markSpotted(btn.getAttribute("data-hotspot"));
+        });
+      });
+
+      document.querySelectorAll("[data-clue]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          markSpotted(btn.getAttribute("data-clue"));
+        });
+      });
+
+      document.getElementById("reveal-all-btn").addEventListener("click", function () {
+        Object.keys(giftData).forEach(function (id) {
+          markSpotted(id);
+        });
+      });
+
+      document.getElementById("spotlight-save-btn").addEventListener("click", function () {
+        shortlisted.add(currentGift);
+        savedBadge.textContent = String(shortlisted.size);
+      });
+    })();
+  </script>
+
+
+</body></html>

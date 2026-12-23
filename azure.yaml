@@ -1,0 +1,27 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+name: waldo-gifted
+
+services:
+  ai-project:
+    host: azure.ai.project
+    endpoint: ${AZURE_AI_PROJECT_ENDPOINT}
+
+  HostedWaldoCoordinator:
+    host: azure.ai.agent
+    project: .
+    language: csharp
+    uses:
+      - ai-project
+    kind: hosted
+    name: HostedWaldoCoordinator
+    protocols:
+      - protocol: responses
+        version: 2.0.0
+    env:
+      AZURE_AI_MODEL_DEPLOYMENT_NAME: gpt-6-luna
+    container:
+      resources:
+        cpu: '0.5'
+        memory: 1.0Gi
+    docker:
+      path: Dockerfile

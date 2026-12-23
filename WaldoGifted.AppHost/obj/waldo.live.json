@@ -1,0 +1,19 @@
+{
+  "Agent": {
+    "Runtime": "Local"
+  },
+  "Model": {
+    "Deployment": "gpt-6-luna",
+    "FoundryEndpoint": "https://cloudbrew2026-resource.services.ai.azure.com/openai/v1",
+    "FoundryProjectEndpoint": "https://cloudbrew2026-resource.services.ai.azure.com/api/projects/cloudbrew2026",
+    "GatewayEndpoint": "https://demo-ai-ga-i4x4outul5kve.swedencentral-01.ai.gateway.azure.com/default/models/openai/v1",
+    "GatewayModelAlias": "cloudbrew2026-resource/gpt-6-luna",
+    "GatewayThrottledModelAlias": "cloudbrew2026-resource/gpt-6-luna-limited",
+    "Route": "Gateway",
+    "UseFoundryPromptAgents": "false"
+  },
+  "Faults": {
+    "SlowAgentDelayMs": "8000",
+    "UseThrottledGatewayAlias": "false"
+  }
+}

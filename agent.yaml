@@ -1,0 +1,4 @@
+name: HostedWaldoCoordinator
+resources:
+  cpu: '0.5'
+  memory: 1.0Gi
